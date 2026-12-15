@@ -1,7 +1,6 @@
 # DotaSense Scoop Bucket
 
 [![Tests](https://github.com/Shjabbour/scoop-dotasense/actions/workflows/ci.yml/badge.svg)](https://github.com/Shjabbour/scoop-dotasense/actions/workflows/ci.yml)
-[![Excavator](https://github.com/Shjabbour/scoop-dotasense/actions/workflows/excavator.yml/badge.svg)](https://github.com/Shjabbour/scoop-dotasense/actions/workflows/excavator.yml)
 
 Official vendor-maintained [Scoop](https://scoop.sh) bucket for
 [DotaSense](https://dotasense.com/), a free Dota 2 timer app for Windows.
@@ -10,46 +9,62 @@ Tormentor, siege creeps, and custom events. The Windows app also includes an
 optional always-on-top overlay and local Valve Game State Integration clock
 synchronization.
 
-## Install
+## Get DotaSense for Windows
+
+Use **one** installation method. For a regular Windows install, go to the
+[Windows installer and file checker](https://dotasense.com/download/verify).
+If you already use Scoop, follow the steps below to keep Scoop managing the app.
+
+### Check the version
+
+Add the DotaSense bucket once, then refresh the local manifests.
 
 ```powershell
 scoop bucket add dotasense https://github.com/Shjabbour/scoop-dotasense
+scoop update
+scoop info dotasense/dotasense
+```
+
+Compare the available version with the one on the
+[Windows installer page](https://dotasense.com/download/verify). If they
+differ, wait for the bucket to catch up or report the mismatch. New users
+can choose the signed Windows installer instead.
+
+### Install with Scoop
+
+```powershell
 scoop install dotasense/dotasense
 ```
 
-The manifest downloads the exact versioned release from the public
-[DotaSense release repository](https://github.com/Shjabbour/dota-releases/releases),
-verifies its SHA-256 checksum, and extracts the Electron app without running the
-NSIS installer.
+Scoop verifies the SHA-256 of the versioned
+[GitHub release](https://github.com/Shjabbour/dota-releases/releases).
+It extracts the installer and the app inside it, then creates a DotaSense
+shortcut. The installer itself does not run.
 
-## Update
+### Update an existing Scoop installation
+
+Refresh the manifests and compare versions as above. When the available
+version matches the Windows installer page, run this command.
 
 ```powershell
-scoop update
 scoop update dotasense
 ```
 
-The bucket checks the public GitHub release feed and uses versioned download
-URLs so updates remain reproducible.
-
-## Current Windows release boundary
+## What to expect
 
 - Windows 10 or Windows 11, 64-bit only.
-- The timer core is free; optional Pro features are separate.
-- The current installer and extracted application are Authenticode-signed with
-  Microsoft Artifact Signing. Scoop also verifies the published SHA-256 before
-  extraction; review the
-  [exact v1.4.36 release](https://github.com/Shjabbour/dota-releases/releases/tag/v1.4.36)
-  before running it.
+- The timer core is free. Optional Pro features are separate.
+- To verify the app, right-click `DotaSense.exe`, choose **Properties**, then
+  **Digital Signatures** and **Details**. Confirm the signature is valid and
+  the publisher matches the [Windows installer page](https://dotasense.com/download/verify).
+  Stop if either check fails.
 - DotaSense does not read or modify protected game memory, inject code, or alter
   Dota 2 binaries. Optional match-clock synchronization uses Valve's local Game
   State Integration feed.
 - The app stores preferences under the normal Windows user profile. Removing the
   Scoop package can leave those preferences in place.
 
-This is a DotaSense-owned bucket, not an entry in Scoop's community Extras
-catalog. The [Extras package proposal](https://github.com/ScoopInstaller/Extras/issues/18634)
-is following Scoop's separate issue-first review process.
+This bucket is maintained by DotaSense.
 
 ## Help
 
