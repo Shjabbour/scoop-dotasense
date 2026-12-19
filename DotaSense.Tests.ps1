@@ -4,7 +4,7 @@ Describe 'DotaSense package' {
     It 'pins the versioned Windows installer and its checksum' {
         $manifest = Get-Content -LiteralPath "$PSScriptRoot/bucket/dotasense.json" -Raw | ConvertFrom-Json
         $version = $manifest.version
-        if ($version -notmatch '^\d+\.\d+\.\d+$' -or [version]$version -lt [version]'1.4.80') {
+        if ($version -notmatch '^\d+\.\d+\.\d+$' -or [version]$version -lt [version]'1.4.81') {
             throw 'Check the package version against the approved Windows release.'
         }
         $asset = $manifest.architecture.'64bit'
@@ -12,8 +12,8 @@ Describe 'DotaSense package' {
         if ($asset.url -cne $expected -or $asset.hash -cnotmatch '^[a-f0-9]{64}$') {
             throw 'The versioned download and SHA-256 are required.'
         }
-        if ($version -eq '1.4.80' -and $asset.hash -cne '78ee8877055b07ad6ca27ff2189f997f2ca490d6d1ee873b92995ee31b29c025') {
-            throw 'The installer must match the signed 1.4.80 release.'
+        if ($version -eq '1.4.81' -and $asset.hash -cne '18b925448eecd85b816f033817db83dad242a945336350c6b41a6bd4599f400c') {
+            throw 'The installer must match the signed 1.4.81 release.'
         }
         $template = $manifest.autoupdate.architecture.'64bit'.url
         if ($template.Replace('$version', $version) -cne $expected) {
